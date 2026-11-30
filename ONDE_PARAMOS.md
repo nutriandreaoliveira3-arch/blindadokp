@@ -88,3 +88,9 @@
 - 30/11/2026: confirmado pela usuária: NAC 600 mg = 30 cápsulas; Exsynutriment 150 mg = 60 cápsulas; Exsynutriment 300 mg = 30 cápsulas. Biosil, Melatonina e Exsynutriment montados. Falta só o NAC (precisa de foto limpa do pote; no banner combinado ele fica escondido atrás do Pro3 Magnésio).
 
 - 01/12/2026: Bela: 7 vídeos só de frente montados (franja, conjunto tricô, calça crochê, camisão, envelope, multicor, Maitê preto) via tools em scratchpad (bela2/build_one.py). Regra nova: só de frente (Flow recusa costas). Aguardando ordem de cores do conjunto e prints. Nova linha Casa e Utensílios (jogo de 3 panelas): sugeridos formatos A só produto, B personagem com panela apoiada; aguardando print do anúncio, medidas, foto sem banner e decisão sobre a marca da tampa. Política TikTok para utensílios: não verificada.
+
+## 30/11/2026 - Linha Casa (Laura) e prompt natural
+- Prompt de vídeo "natural" aprovado (Laura nos potes): docs/PROMPT-VIDEO-NATURAL.md. Substitui o "LOCKED PRODUCT SHOT" quando a personagem parecer robótica. Pendente: levar para o gerador do app (hybridPrompts).
+- Entregues: potes (kit de potes, sem quantidade), panelas 16 peças, potes 6, panela laranja (3). Descartados clips com texto inventado, "hermético" e quantidade errada.
+- Regras do TikTok Shop: não consegui ler as páginas oficiais (rede bloqueada na sessão). Resumo de busca: produto do vídeo tem que bater com o do carrinho; emagrecimento proibido no Brasil; sem "trata/cura/previne"; rotular conteúdo de IA. Confirmar nos links oficiais antes de citar como regra.
+- Aberto: 16º item do kit de potes (folha de etiquetas?), kit 16 peças de panelas (5 panelas+5 tampas+4 utensílios+2 apoios = 16, conferido na foto), próximos itens da pasta KADU.
