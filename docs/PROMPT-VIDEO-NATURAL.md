@@ -16,7 +16,7 @@ She talks casually to the camera like she is telling a friend about a find, rela
 Her hands move loosely and asymmetrically. She picks up one lid, taps it, puts it back. Her hands are never pressed together and her arms never open wide.
 She starts speaking after half a second and finishes at about 7 seconds, with a small natural pause in the middle.
 She says in Brazilian Portuguese: "FALA" She says exactly these words and nothing else.
-REAL SIZE (mandatory): [MEDIDAS REAIS DO PRODUTO]. [Comparação com o corpo dela.]
+REAL SIZE (mandatory): [TAMANHO POR COMPARAÇÃO, SEM NÚMEROS, ex.: about the size of a small shoebox; a stack of three stays below her waist.]
 The product stays plain, with no writing on it.
 ```
 
@@ -26,7 +26,7 @@ The product stays plain, with no writing on it.
 - `Olha só esses potes! Cada um num tamanho, todos com tampa. Vem ver no link do produto!`
 
 ## Regras que continuam valendo
-1. Medida só dentro da linha `REAL SIZE`. Se a medida aparecer no prompt como texto solto ("9cm"), o Flow escreve na imagem.
+1. **Sem números de medida no prompt.** Mesmo na linha `REAL SIZE`, "10x14 cm" e "15 cm" vazaram como texto na tela em clips de 30/11 ("15cm", "10x14cm", "8cm"). Dê o tamanho por comparação: "do tamanho de uma caixa de sapato pequena", "a pilha de 3 fica abaixo da cintura dela", "o mais alto fica abaixo do ombro".
 2. Nada de "hermético", "à prova de vazamento", "conserva por mais tempo", "sem BPA". São promessas absolutas.
 3. Quantidade: só falar número que bate com o anúncio. Na dúvida, "vários tamanhos" e "kit completo".
 4. Fala de 14 a 18 palavras para 8 s.
