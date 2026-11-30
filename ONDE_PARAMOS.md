@@ -82,3 +82,5 @@
 - 27-28/11/2026: Whey Protein 80% Vorx removido da linha de vídeos (estratégia de venda errada, decisão da usuária). Não montar, não gerar mais prompts. Prompts e HTML do Vorx apagados do rascunho.
 
 - 28/11/2026: NAC (2 clips: fala 1 e 2 certas; "nascer" nos outros) e Luteina (LU-4 certo; LU-1/LU-3 dizem "iseaxantina") recebidos. Vorx fora. Linha final para montar: Astana, Isolate, Hydro Whey, Colageno, Prímula, Vit D3+K2, ZzNight, Pro Curcumin, Constilivre, Omega 3, NAC, Luteina. Aguardando "pode montar" da usuária.
+
+- 30/11/2026: tela "Conferência de vínculo" criada (src/pages/Vinculo.tsx, src/engine/vinculo.ts, 8 testes). Compara o produto do vídeo com o título vinculado no anúncio, alerta produtos parecidos, exige confirmação ativa e salva recibo como registro de Validação (notas com a etiqueta [CONFERÊNCIA DE VÍNCULO]). Motivo: usuária perdeu 8 pontos ao vincular o produto errado (Greemy no lugar do Constilivre). Montagem de 11 produtos (28 vídeos) entregue. Isolate: marca não deve ser citada; versão sem fala enviada. Pendências: NAC (30 ou 60 cápsulas?), Exsynutriment 300 mg (30 ou 60?).
