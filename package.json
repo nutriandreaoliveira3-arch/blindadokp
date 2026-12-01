@@ -1,0 +1,8 @@
+{
+  "name": "blindadokp",
+  "private": true,
+  "description": "Raiz do repositório. A Cloudflare roda npm run build aqui e depois npx wrangler deploy.",
+  "scripts": {
+    "build": "npm --prefix vitrine-blindada-ia ci && npm --prefix vitrine-blindada-ia run build"
+  }
+}

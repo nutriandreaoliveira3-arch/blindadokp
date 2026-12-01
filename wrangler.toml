@@ -1,0 +1,28 @@
+# Publicação da Vitrine Blindada IA a partir da raiz do repositório.
+# Assim a Cloudflare funciona com os valores padrão (pasta raiz, npm run build, npx wrangler deploy).
+# O nome tem que ser igual ao do projeto criado na Cloudflare.
+name = "blindadokp"
+account_id = "371261f6188046c655a15911ce3b3a1d"
+main = "vitrine-blindada-ia/worker/index.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./vitrine-blindada-ia/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vitrine-blindada-ia"
+database_id = "4adc9a23-dbd9-4148-92e3-c4e02dfdd7a6"
+migrations_dir = "vitrine-blindada-ia/migrations"
+
+[vars]
+ADMIN_EMAIL = "nutriandreaoliveira3@gmail.com"
+AI_MODEL = "claude-opus-5-5"
+AI_VISION_MODEL = "claude-sonnet-5-5"
+AI_MONTHLY_LIMIT = "200"
+
+# Segredos (GREENN_TOKEN, ANTHROPIC_API_KEY, GEMINI_API_KEY) ficam no painel da Cloudflare, nunca aqui.
