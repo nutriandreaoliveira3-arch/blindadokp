@@ -94,3 +94,12 @@
 - Entregues: potes (kit de potes, sem quantidade), panelas 16 peças, potes 6, panela laranja (3). Descartados clips com texto inventado, "hermético" e quantidade errada.
 - Regras do TikTok Shop: não consegui ler as páginas oficiais (rede bloqueada na sessão). Resumo de busca: produto do vídeo tem que bater com o do carrinho; emagrecimento proibido no Brasil; sem "trata/cura/previne"; rotular conteúdo de IA. Confirmar nos links oficiais antes de citar como regra.
 - Aberto: 16º item do kit de potes (folha de etiquetas?), kit 16 peças de panelas (5 panelas+5 tampas+4 utensílios+2 apoios = 16, conferido na foto), próximos itens da pasta KADU.
+
+## 01/12/2026 - Ficha real do kit de panelas bege (16 peças), vista na live
+- Corpo creme com relevo trabalhado em losangos por fora (não é liso). Interior marrom.
+- Tampa de vidro transparente com aro marrom e botão marrom facetado. Alças laterais.
+- Panelas grandes: a maior fica quase da largura dos ombros da vendedora.
+- 5 panelas + 5 tampas + 4 utensílios + 2 apoios pretos lisos = 16 peças. Sem suporte de utensílios.
+- A marca aparece na embalagem e na live. Não citar a marca no vídeo.
+- Laura não abre as panelas: as imagens do anúncio só mostram fechadas.
+- Clips antigos da bege (primeiro prompt) mostram o corpo liso. Gerar de novo com o HTML atualizado.
