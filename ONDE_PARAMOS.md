@@ -103,3 +103,5 @@
 - A marca aparece na embalagem e na live. Não citar a marca no vídeo.
 - Laura não abre as panelas: as imagens do anúncio só mostram fechadas.
 - Clips antigos da bege (primeiro prompt) mostram o corpo liso. Gerar de novo com o HTML atualizado.
+
+- Kit de panelas bege, composição confirmada pela Andréa (01/12): 3 panelas caçarola, 1 frigideira e 1 leiteira (5 panelas) com tampas de vidro; 5 utensílios de silicone e aço inox; 2 pegadores de silicone (marrons); 1 par de luvas térmicas (pretas, acolchoadas); 1 avental. Luvas e pegadores: só mostrar no vídeo, não falar. Pendente: confirmar se vêm os 2 apoios pretos redondos da foto do anúncio.
