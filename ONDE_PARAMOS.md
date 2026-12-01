@@ -105,3 +105,22 @@
 - Clips antigos da bege (primeiro prompt) mostram o corpo liso. Gerar de novo com o HTML atualizado.
 
 - Kit de panelas bege, composição confirmada pela Andréa (01/12): 3 panelas caçarola, 1 frigideira e 1 leiteira (5 panelas) com tampas de vidro; 5 utensílios de silicone e aço inox; 2 pegadores de silicone (marrons); 1 par de luvas térmicas (pretas, acolchoadas); 1 avental. Luvas e pegadores: só mostrar no vídeo, não falar. Pendente: confirmar se vêm os 2 apoios pretos redondos da foto do anúncio.
+
+## 01/12/2026 - Memória da linha Casa (para levar à Vitrine)
+Regras aprendidas, na ordem do que mais evitou retrabalho:
+1. Prompt natural (docs/PROMPT-VIDEO-NATURAL.md): câmera de celular, mãos soltas, fala de conversa, sem pose de apresentadora.
+2. Sem números de medida no prompt (viram texto na tela). Tamanho por comparação com o corpo da personagem.
+3. Só falar quantidade que bate com o anúncio. Na dúvida: "kit completo", "vários tamanhos". Fechamento e legenda também sem número.
+4. Não abrir o produto (panela, pote) quando o anúncio só mostra fechado. O Flow inventa o interior (comida, cor errada).
+5. Descrever só o que vem no kit. Excluir o que o Flow inventa: suporte de madeira, copo, apoios, jarras de vidro. Conferir a MESCLA antes de gerar o vídeo.
+6. Uma imagem de produto por vez na mescla (misturar dois produtos gerou vídeo errado).
+7. Sem promessa absoluta ("hermético", "à prova de vazamento", "fundo triplo", "antiaderente"). Marca do produto não é citada.
+8. Flow: desligar "Retornar vídeos sem áudio"; baixar cada vídeo logo após gerar (o Flow apaga); arrastar mp4 soltos no chat.
+9. Rótulo de conteúdo gerado por IA em todo vídeo. Regras oficiais do TikTok Shop ainda NÃO lidas na íntegra (páginas bloqueadas nesta sessão): produto do vídeo tem que bater com o do carrinho; emagrecimento proibido; sem "trata/cura/previne".
+10. Fechamento persuasivo padrão: tools/video/mont2.py (foto grande, botão laranja pulsante, "TOQUE NO CARRINHO LARANJA").
+
+Quando as panelas terminarem, próxima frente = a Vitrine (app):
+- Gerador (hybridPrompts): trocar "LOCKED PRODUCT SHOT" pelo prompt natural; tamanho por comparação (sem números); opção "não abrir o produto"; bancada limpa.
+- Ficha do produto: composição do kit, o que NÃO vem, interior, tamanho por comparação, fotos que mostram o interior ou não.
+- Checklist do TikTok na tela de Conferência: quantidade, rótulo de IA, alegações de emagrecimento e saúde, marca, produto aberto/fechado.
+- Pendências antigas: domínio vitrineblindada.com.br, chave Gemini (só no site), recurso EV-10, recurso da conta de suplementos, revisão semanal até 31/12/2026 (4 itens da Andréa), texto oficial das regras do TikTok.
