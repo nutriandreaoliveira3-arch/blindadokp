@@ -33,3 +33,5 @@ The product stays plain, with no writing on it.
 5. No Flow: desligar "Retornar vídeos sem áudio". Ligado, ele devolve vídeo mudo quando o áudio falha.
 6. Conferir antes de montar: fala, produto sem letras inventadas, contagem de peças, tamanho, duplicatas.
 7. Marcar o vídeo como conteúdo gerado por IA ao publicar.
+8. **Não abrir o produto.** Se as imagens do anúncio mostram o produto só fechado (panelas, potes com comida), a personagem não levanta tampa. O Flow inventa o interior (comida, cor errada). Ação segura: tocar no botão da tampa e apoiar a mão.
+9. **Só itens que vêm no kit.** Sem suporte de utensílios, sem apoios com desenho diferente. Descreva no prompt só o que aparece na foto.
