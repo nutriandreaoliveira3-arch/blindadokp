@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { confiancaDaFicha, fichaVazia, quantidadesPermitidas, type FichaProduto } from './ficha';
+import { FICHAS_MODELO, confiancaDaFicha, fichaVazia, quantidadesPermitidas, type FichaProduto } from './ficha';
 import { numerosCitados, resumir, verificarTexto } from './verificador';
 
 const panelas: FichaProduto = {
@@ -112,5 +112,27 @@ describe('verificador de prompt de vídeo', () => {
   });
   it('avisa câmera travada', () => {
     expect(codigos('LOCKED PRODUCT SHOT. She says "oi".', 'prompt')).toContain('camera_travada');
+  });
+});
+
+describe('fichas modelo da linha Casa', () => {
+  const m = (id: string) => FICHAS_MODELO.find((x) => x.id === id)!.ficha;
+  const falasAprovadas = [
+    'Gente, olha esse kit de panelas que eu achei! Panelas com tampa e ainda vem os utensílios. Corre no carrinho laranja!',
+    'Eu precisava trocar minhas panelas e achei esse kit. Panelas, tampas e utensílios. Toque no carrinho laranja!',
+    'Olha só esse kit de cozinha! Panelas com tampa e utensílios, tudo combinando. Vem ver no link do produto!',
+  ];
+  it('as falas aprovadas das panelas passam sem bloqueio', () => {
+    for (const f of falasAprovadas) expect(resumir(verificarTexto(f, 'fala', m('panelas-bege'))).liberado).toBe(true);
+  });
+  it('a ficha das panelas bloqueia as promessas do anúncio e a marca', () => {
+    expect(codigos('Panelas antiaderente da Monaco', 'fala', m('panelas-bege'))).toEqual(expect.arrayContaining(['promessa_absoluta', 'marca']));
+  });
+  it('a ficha dos potes aceita 15 e quatro tamanhos, e barra 16', () => {
+    expect(codigos('Kit com 15 potes em quatro tamanhos', 'legenda', m('potes-variados'))).not.toContain('quantidade_diferente');
+    expect(codigos('Kit com 16 potes', 'legenda', m('potes-variados'))).toContain('quantidade_diferente');
+  });
+  it('as fichas modelo ficam em amarelo até alguém conferir', () => {
+    for (const x of FICHAS_MODELO) expect(confiancaDaFicha(x.ficha).nivel).toBe('amarelo');
   });
 });

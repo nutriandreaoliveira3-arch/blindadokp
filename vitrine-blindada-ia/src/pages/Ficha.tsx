@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Card, CopyButton, Field, PageHead, ProductPicker } from '../components/ui';
-import { confiancaDaFicha, fichaVazia, resumoDaFicha, type Evidencia, type FichaProduto, type PecaFicha, type RefFicha } from '../engine/ficha';
+import { FICHAS_MODELO, confiancaDaFicha, fichaVazia, resumoDaFicha, type Evidencia, type FichaProduto, type PecaFicha, type RefFicha } from '../engine/ficha';
 import { verificarTexto, type TipoTexto } from '../engine/verificador';
 import { useStore } from '../store';
 
@@ -25,6 +25,7 @@ export default function Ficha() {
   const { products, saveProduct, toast } = useStore();
   const [pid, setPid] = useState('');
   const [f, setF] = useState<FichaProduto>(fichaVazia());
+  const [modelo, setModelo] = useState('');
   const [texto, setTexto] = useState('');
   const [tipo, setTipo] = useState<TipoTexto>('fala');
   const product = products.find((p) => p.id === pid);
@@ -37,6 +38,13 @@ export default function Ficha() {
   function escolher(id: string) {
     setPid(id);
     setF(products.find((p) => p.id === id)?.ficha ?? fichaVazia());
+  }
+
+  function aplicarModelo() {
+    const m = FICHAS_MODELO.find((x) => x.id === modelo);
+    if (!m) return;
+    setF({ ...m.ficha, verificadoEm: undefined });
+    toast('Modelo aplicado. Revise, marque como conferido e salve.');
   }
 
   async function salvar() {
@@ -54,6 +62,19 @@ export default function Ficha() {
         <div className="stack">
           <Card title="1. Produto">
             <ProductPicker value={pid || undefined} onChange={escolher} requireGate={false} />
+            {product && (
+              <Field label="Modelo pronto" hint="Preenche a ficha com o que já foi levantado na produção. Revise, marque como conferido e salve.">
+                <div className="row">
+                  <select value={modelo} onChange={(e) => setModelo(e.target.value)}>
+                    <option value="">Escolha um modelo...</option>
+                    {FICHAS_MODELO.map((m) => (
+                      <option key={m.id} value={m.id}>{m.rotulo}</option>
+                    ))}
+                  </select>
+                  <button type="button" className="btn" disabled={!modelo} onClick={aplicarModelo}>Preencher com este modelo</button>
+                </div>
+              </Field>
+            )}
           </Card>
           {product && (
             <>
