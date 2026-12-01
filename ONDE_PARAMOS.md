@@ -129,3 +129,9 @@ Quando as panelas terminarem, próxima frente = a Vitrine (app):
 - 01/12 (live): o "copo creme" que o Flow desenhava é a LEITEIRA (pote alto e cilíndrico com cabo lateral), que faz parte do kit. Frigideira com tampa de vidro e interior marrom também confere. Dúvida aberta: o suporte de madeira embaixo de uma panela vem no kit ou é enfeite da vendedora?
 - 01/12: o suporte de madeira embaixo da panela é só enfeite da vendedora (NÃO vem no kit). Manter "cada panela direto na bancada" na mescla. Os clips faeedcdf e 381e3a11 (com suporte) e o zip panelas-completo-natural não devem ser publicados.
 - 01/12 (live): a tampa da panela bege é de vidro TRANSPARENTE com tom marrom (dá para ver a vendedora através dela), aro marrom. Prompt ajustado.
+
+## 01/12/2026 - Ficha oficial do kit de panelas (descrição do anúncio)
+Conjunto de Panelas de Cerâmica (modelo Platinum Premium). Cores do modelo: Dourado, Marrom, Creme (o vídeo mostra o CREME: conferir a variante no vínculo).
+Peças: caçarola 28 cm com tampa, caçarola 26 cm com tampa, caçarola 22 cm com tampa, frigideira 32 cm com tampa, frigideira 16 cm (sem tampa), 1 leiteira, 5 utensílios de silicone, 1 par de luvas de silicone, 1 par de luvas, 1 avental. São 6 peças de cozinha (e não 5) e 4 tampas de vidro.
+Alegações do anúncio que o vídeo NÃO repete: antiaderente, menos óleo, economia de energia, não descasca, não libera resíduos prejudiciais à saúde, compatível com todos os fogões, pode ir à lava-louças (o próprio anúncio recomenda lavar à mão).
+Tamanho por comparação: a caçarola maior ~ um prato raso grande com as alças; a frigideira grande é um pouco maior; a pequena ~ um prato de sobremesa.
