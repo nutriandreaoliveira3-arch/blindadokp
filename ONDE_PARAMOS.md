@@ -136,3 +136,4 @@ Peças: caçarola 28 cm com tampa, caçarola 26 cm com tampa, caçarola 22 cm co
 Alegações do anúncio que o vídeo NÃO repete: antiaderente, menos óleo, economia de energia, não descasca, não libera resíduos prejudiciais à saúde, compatível com todos os fogões, pode ir à lava-louças (o próprio anúncio recomenda lavar à mão).
 Tamanho por comparação: a caçarola maior ~ um prato raso grande com as alças; a frigideira grande é um pouco maior; a pequena ~ um prato de sobremesa.
 - 01/12: puxador da panela laranja é de aço inox escovado (conferido na foto real e nos vídeos). Real: topo plano e largo com a marca escrita e haste afunilada; o vídeo gera topo abaulado, sem texto. Prompt da mescla ajustado para topo plano.
+- 01/12: foto de perto do puxador da panela laranja (anúncio): aço inox escovado, topo plano e largo (claro) com a marca impressa (LEHAVI) e haste afunilada. O vídeo não reproduz a marca (de propósito). Diferença aceita: topo levemente abaulado e sem texto.
