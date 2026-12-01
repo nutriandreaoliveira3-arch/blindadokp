@@ -15,6 +15,7 @@ import ProductLibrary from './pages/ProductLibrary';
 import SettingsPage from './pages/Settings';
 import Validation from './pages/Validation';
 import Vinculo from './pages/Vinculo';
+import Ficha from './pages/Ficha';
 import Violations from './pages/Violations';
 import { CaptionStudio, ImageStudio, ScriptStudio, VideoStudio } from './pages/Studios';
 import { useStore, type Page } from './store';
@@ -23,7 +24,7 @@ const NAV: [string, [Page, string, string][]][] = [
   ['', [['painel', '🏠', 'Painel']]],
   ['Produtos', [['itens', '🧩', 'Itens do catálogo'], ['produto', '➕', 'Cadastrar produto'], ['produtos', '📦', 'Biblioteca de produtos']]],
   ['Criação', [['imagem', '🖼️', 'Criar imagem'], ['video', '🎬', 'Prompt de vídeo'], ['roteiro', '📝', 'Roteiro de vendas'], ['legenda', '#️⃣', 'Legenda e hashtags']]],
-  ['Conformidade', [['comparar', '🖼️', 'Conferir anúncio x vídeo'], ['analisar', '🔎', 'Analisar conteúdo'], ['corrigir', '🛠️', 'Corrigir riscos'], ['vinculo', '🔗', 'Conferência de vínculo'], ['live', '🔴', 'Preparar LIVE'], ['violacoes', '⚠️', 'Minhas violações'], ['validacao', '🧪', 'Validação']]],
+  ['Conformidade', [['comparar', '🖼️', 'Conferir anúncio x vídeo'], ['analisar', '🔎', 'Analisar conteúdo'], ['corrigir', '🛠️', 'Corrigir riscos'], ['vinculo', '🔗', 'Conferência de vínculo'], ['ficha', '📋', 'Ficha do produto'],['live', '🔴', 'Preparar LIVE'], ['violacoes', '⚠️', 'Minhas violações'], ['validacao', '🧪', 'Validação']]],
   ['Base', [['politicas', '📚', 'Biblioteca de políticas'], ['historico', '🗂️', 'Histórico'], ['config', '⚙️', 'Configurações']]],
   ['Administração', [['admin', '👥', 'Assinantes']]],
 ];
@@ -48,6 +49,7 @@ const PAGES: Record<Page, () => React.ReactElement> = {
   validacao: Validation,
   itens: Items,
   vinculo: Vinculo,
+  ficha: Ficha,
 };
 
 export default function App() {

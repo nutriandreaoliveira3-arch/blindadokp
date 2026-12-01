@@ -18,6 +18,9 @@ import {
   VIDEO_TOOLS,
 } from '../engine/generators';
 import { useStore } from '../store';
+import { AvisosDoTexto } from '../components/Verificador';
+import type { FichaProduto } from '../engine/ficha';
+import type { TipoTexto } from '../engine/verificador';
 import { HOOK_NEVER, HOOKS, hookGroupsFor } from '../data/hooks';
 
 function HookPicker({ container, value, onChange }: { container: string; value: string; onChange: (v: string) => void }) {
@@ -88,7 +91,7 @@ function Locked() {
   return <p className="muted">Selecione um produto liberado na análise de cadastro para gerar o conteúdo.</p>;
 }
 
-function Output({ title, text }: { title: string; text: string }) {
+function Output({ title, text, tipo, ficha }: { title: string; text: string; tipo?: TipoTexto; ficha?: FichaProduto }) {
   return (
     <div className="out">
       <div className="out-head">
@@ -96,6 +99,7 @@ function Output({ title, text }: { title: string; text: string }) {
         <CopyButton text={text} />
       </div>
       <pre>{text}</pre>
+      {tipo && <AvisosDoTexto texto={text} tipo={tipo} ficha={ficha} />}
     </div>
   );
 }
@@ -262,7 +266,7 @@ export function VideoStudio() {
         <Card title="Prompt para o Flow">
           {out ? (
             <>
-              <Output title={`Prompt principal (inglês) — ${out.tool}`} text={out.en} />
+              <Output title={`Prompt principal (inglês) — ${out.tool}`} text={out.en} tipo="prompt" ficha={product?.ficha} />
               {out.negative && <Output title="Prompt negativo / restrições" text={out.negative} />}
               <Output title="Narração e avisos" text={out.pt} />
               <button
@@ -395,18 +399,18 @@ export function VideoStudio() {
           <Card title="Prompts do modelo híbrido">
             {hyOut ? (
               <>
-                <Output title="1. Prompt de mescla (imagem)" text={hyOut.mix} />
+                <Output title="1. Prompt de mescla (imagem)" text={hyOut.mix} tipo="prompt" ficha={product?.ficha} />
                 {hyOut.video2 ? (
                   <>
-                    <Output title="2. Clipe 1 — parada, meio giro (Frames to video)" text={hyOut.video} />
-                    <Output title="3. Clipe 2 — caminhando (Frames to video)" text={hyOut.video2} />
+                    <Output title="2. Clipe 1 — parada, meio giro (Frames to video)" text={hyOut.video} tipo="prompt" ficha={product?.ficha} />
+                    <Output title="3. Clipe 2 — caminhando (Frames to video)" text={hyOut.video2} tipo="prompt" ficha={product?.ficha} />
                   </>
                 ) : (
-                  <Output title="2. Prompt do vídeo (Frames to video)" text={hyOut.video} />
+                  <Output title="2. Prompt do vídeo (Frames to video)" text={hyOut.video} tipo="prompt" ficha={product?.ficha} />
                 )}
-                {hy.hook?.trim() && <Output title="Gancho (só na capa, primeiro segundo)" text={hy.hook.trim()} />}
+                {hy.hook?.trim() && <Output title="Gancho (só na capa, primeiro segundo)" text={hy.hook.trim()} tipo="fala" ficha={product?.ficha} />}
                 {hyOut.closing.length > 0 && <Output title="Textos do fechamento (um por vez)" text={hyOut.closing.join('\n')} />}
-                <Output title={wear ? 'Legenda + hashtags' : 'Legenda sugerida'} text={hyOut.caption} />
+                <Output title={wear ? 'Legenda + hashtags' : 'Legenda sugerida'} text={hyOut.caption} tipo="legenda" ficha={product?.ficha} />
                 <Output title="Como usar e o que não falar" text={hyOut.pt} />
               </>
             ) : (
@@ -457,6 +461,7 @@ export function ScriptStudio() {
             <>
               <textarea className="mono" rows={18} value={shown} onChange={(e) => setText(e.target.value)} />
               <QuickCheck text={shown} field="roteiro" />
+              <AvisosDoTexto texto={shown} tipo="fala" ficha={product.ficha} />
               {gen && <pre className="rules">{gen.tips}</pre>}
               <button
                 type="button"
@@ -514,6 +519,7 @@ export function CaptionStudio() {
                 <p className="blocked sm">Removidas por risco: {out.removed.map((x) => '#' + x).join(' ')} (WL-2, PR-4.2)</p>
               )}
               <QuickCheck text={caption} field="legenda" />
+              <AvisosDoTexto texto={caption} tipo="legenda" ficha={product?.ficha} />
               <button
                 type="button"
                 className="btn primary"

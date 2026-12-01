@@ -23,7 +23,8 @@ export type Page =
   | 'comparar'
   | 'validacao'
   | 'itens'
-  | 'vinculo';
+  | 'vinculo'
+  | 'ficha';
 
 export interface Draft {
   productId?: string;

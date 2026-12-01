@@ -1,4 +1,5 @@
 // Modelo de dados do Vitrine Blindada IA
+import type { FichaProduto } from './engine/ficha';
 
 export type Scope = 'tiktok_shop_br' | 'tiktok_geral';
 export type Applies =
@@ -158,6 +159,7 @@ export interface Product {
   brandAuthorization: 'sim' | 'nao' | 'propria' | '';
   priceMuchLower: 'sim' | 'nao' | '';
   gate?: ProductGate;
+  ficha?: FichaProduto; // ficha verificada do produto (fonte da verdade do vídeo)
   createdAt: string;
   updatedAt: string;
 }
