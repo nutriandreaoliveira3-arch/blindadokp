@@ -124,3 +124,4 @@ Quando as panelas terminarem, próxima frente = a Vitrine (app):
 - Ficha do produto: composição do kit, o que NÃO vem, interior, tamanho por comparação, fotos que mostram o interior ou não.
 - Checklist do TikTok na tela de Conferência: quantidade, rótulo de IA, alegações de emagrecimento e saúde, marca, produto aberto/fechado.
 - Pendências antigas: domínio vitrineblindada.com.br, chave Gemini (só no site), recurso EV-10, recurso da conta de suplementos, revisão semanal até 31/12/2026 (4 itens da Andréa), texto oficial das regras do TikTok.
+- 01/12 (confirmado pela Andréa): o kit de panelas bege tem o botão da tampa CURTO E FACETADO, igual à imagem da live melhorada pelo Flow. O banner "Kit completo 16 peças" (puxador longo em Y) NÃO é o modelo dela: não usar essa foto no fechamento. Falta uma foto real e limpa do kit com botão facetado e tampa de vidro (do anúncio dela). Até lá, o zip panelas-completo-natural não deve ser publicado.
