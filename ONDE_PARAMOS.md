@@ -137,3 +137,8 @@ Alegações do anúncio que o vídeo NÃO repete: antiaderente, menos óleo, eco
 Tamanho por comparação: a caçarola maior ~ um prato raso grande com as alças; a frigideira grande é um pouco maior; a pequena ~ um prato de sobremesa.
 - 01/12: puxador da panela laranja é de aço inox escovado (conferido na foto real e nos vídeos). Real: topo plano e largo com a marca escrita e haste afunilada; o vídeo gera topo abaulado, sem texto. Prompt da mescla ajustado para topo plano.
 - 01/12: foto de perto do puxador da panela laranja (anúncio): aço inox escovado, topo plano e largo (claro) com a marca impressa (LEHAVI) e haste afunilada. O vídeo não reproduz a marca (de propósito). Diferença aceita: topo levemente abaulado e sem texto.
+
+## 01/12/2026 - Publicação na Cloudflare
+- PR 3 mesclado na branch principal (claude/tender-galileo-e20b1n). Worker criado na Cloudflare com o nome blindadokp, ligado ao GitHub.
+- O primeiro build falhou porque a pasta raiz era "/". Correção feita no código: package.json e wrangler.toml na raiz, apontando para vitrine-blindada-ia. Com isso valem os padrões da Cloudflare (npm run build, npx wrangler deploy), sem mexer em configurações do painel. Conferido localmente: build ok e deploy em modo de teste ok.
+- Falta: segredos (GREENN_TOKEN, chave da IA), domínio vitrineblindada.com.br (adicionar na Cloudflare e trocar os nameservers no Registro.br) e webhook da Green.
