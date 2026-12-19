@@ -29,6 +29,8 @@ export interface FichaProduto {
   alegacoesDoAnuncio: string[];
   /** Se for false, a personagem não abre o produto (o Flow inventa o interior). */
   interiorConhecido: boolean;
+  /** Marca do produto. Só pode ser citada se estiver em Configurações → Marcas autorizadas. */
+  marca?: string;
   /** Marcas que não podem ser citadas no vídeo. */
   marcasNaoCitar: string[];
   referencias: RefFicha[];

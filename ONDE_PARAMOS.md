@@ -142,3 +142,9 @@ Tamanho por comparação: a caçarola maior ~ um prato raso grande com as alças
 - PR 3 mesclado na branch principal (claude/tender-galileo-e20b1n). Worker criado na Cloudflare com o nome blindadokp, ligado ao GitHub.
 - O primeiro build falhou porque a pasta raiz era "/". Correção feita no código: package.json e wrangler.toml na raiz, apontando para vitrine-blindada-ia. Com isso valem os padrões da Cloudflare (npm run build, npx wrangler deploy), sem mexer em configurações do painel. Conferido localmente: build ok e deploy em modo de teste ok.
 - Falta: segredos (GREENN_TOKEN, chave da IA), domínio vitrineblindada.com.br (adicionar na Cloudflare e trocar os nameservers no Registro.br) e webhook da Green.
+
+## 19/12/2026 - Marcas autorizadas (contrato Zencial)
+- Andréa assinou o Programa de Criadores da Zencial Cosméticos em 19/12/2026 (criadora do TikTok Shop, recompensa por GMV). O contrato libera divulgar os produtos da marca, mas NÃO traz diretrizes de conteúdo, lista de produtos nem frases permitidas. A cláusula 2.1 manda seguir "diretrizes da Zencial" (não anexadas) e a 2.3 põe nas costas da criadora tudo o que for dito. Licença de imagem e voz por 2 anos, renovação automática (4.1 a 4.5). Sem exclusividade. O relatório mostra só a assinatura da criadora.
+- A Vitrine agora tem "Marcas autorizadas" em Configurações (por conta: cada assinante cadastra as suas). Marca da ficha sem cadastro fica bloqueada na fala/legenda; com cadastro, o nome é liberado.
+- Mesmo com marca autorizada: bloqueia "loja oficial", "representante" e afins; bloqueia promessa de resultado em cosmético (clareia, rejuvenesce, antes e depois, resultado garantido).
+- Falta pedir à Zencial: diretrizes de conteúdo, lista de produtos com fotos oficiais, confirmação de que criadora virtual com IA é aceita, amostras para filmar. Embalagem de marca com contrato: usar foto oficial ou filmagem real (a IA embaralha o texto do rótulo).

@@ -2,6 +2,9 @@
 // Bloqueia os erros já vistos na produção: promessa absoluta, quantidade divergente,
 // medida em número (vira texto na tela), abrir o produto e citar marca.
 import { type FichaProduto, quantidadesPermitidas } from './ficha';
+import { citaMarca, marcaAutorizada, norm, type OpcoesVerificacao } from './marcas';
+
+export type { OpcoesVerificacao } from './marcas';
 
 export type TipoTexto = 'fala' | 'legenda' | 'prompt';
 export type Gravidade = 'bloqueio' | 'aviso';
@@ -38,6 +41,7 @@ export const REGRAS: Regra[] = [
   { codigo: 'saude', gravidade: 'bloqueio', re: /(nao libera|livre de|sem)\s+(residuos|toxic\w*|bpa|quimic\w*)/, mensagem: 'Afirmação de saúde ou segurança. Não repetir.' },
   { codigo: 'promessa_absoluta', gravidade: 'bloqueio', re: /(mantem|conserva|preserva)\s+(os\s+)?(alimentos|comida)\s+(frescos?|secos?|por mais tempo)/, mensagem: 'Promessa de conservação. Não repetir.' },
   { codigo: 'saude', gravidade: 'bloqueio', re: /\b(cura|curar|previne|prevenir|emagrec\w+|queima(r)? gordura|detox|milagr\w+)\b/, mensagem: 'Alegação de saúde, emagrecimento ou efeito milagroso. Proibida no TikTok Shop.' },
+  { codigo: 'resultado_cosmetico', gravidade: 'bloqueio', re: /(clareia|clarear|tira(r)? manchas?|remove(r)? manchas?|elimina\w*\s+(rugas?|manchas?|acne|celulite|estrias?)|rejuvenesc\w+|antes e depois|resultado garantido|trata\w*\s+(acne|dermatite|melasma)|cicatriz\w*)/, mensagem: 'Promessa de resultado em cosmético. Diga só o que está no rótulo ou nas diretrizes da marca.' },
   { codigo: 'promessa_tecnica', gravidade: 'aviso', re: /compativel com todos os (tipos de )?fog/, mensagem: 'Promessa técnica do anúncio. Só use se a ficha confirmar.' },
   { codigo: 'oferta_nao_verificada', gravidade: 'aviso', re: /(ultimas? unidades|so hoje|acaba hoje|frete gratis|desconto|promocao|\d+\s?%\s?off|oferta imperdivel)/, mensagem: 'Oferta ou urgência: o preço e a condição precisam bater com o anúncio.' },
 ];
@@ -72,19 +76,35 @@ function contem(textoNorm: string, frase: string): boolean {
   return f.length > 1 && textoNorm.includes(f);
 }
 
-function checarRegras(texto: string, ficha: FichaProduto | undefined, out: Achado[]): void {
+/** "Loja oficial", "representante da marca": o contrato de criadora não dá esse vínculo. */
+const RE_VINCULO_OFICIAL = /\b(loja|site|distribuidor\w*|representante|revendedor\w*|parceir\w*|embaixador\w*)\s+(oficial|autorizad\w+)\b|\b(representante|distribuidor\w*|revendedor\w*)\s+d[aeo]\b/;
+
+function checarRegras(texto: string, ficha: FichaProduto | undefined, out: Achado[], op?: OpcoesVerificacao): void {
   const t = normalizar(texto);
   for (const r of REGRAS) {
     const m = t.match(r.re);
     if (m) out.push({ codigo: r.codigo, gravidade: r.gravidade, mensagem: r.mensagem, trecho: m[0] });
   }
+  const autorizadas = op?.marcasAutorizadas;
+  const vinculo = t.match(RE_VINCULO_OFICIAL);
+  if (vinculo) {
+    for (const m of autorizadas ?? []) {
+      if (citaMarca(t, m.nome)) {
+        out.push({ codigo: 'vinculo_oficial', gravidade: 'bloqueio', mensagem: `Ter contrato com a ${m.nome} não faz de você loja oficial nem representante. Não diga isso.`, trecho: vinculo[0] });
+        break;
+      }
+    }
+  }
   if (!ficha) return;
   for (const a of ficha.alegacoesDoAnuncio) {
     if (contem(t, a)) out.push({ codigo: 'alegacao_do_anuncio', gravidade: 'bloqueio', mensagem: `Alegação do anúncio que o vídeo não repete: "${a}".`, trecho: a });
   }
-  for (const marca of ficha.marcasNaoCitar) {
-    const mn = normalizar(marca).trim();
-    if (mn && new RegExp(`\\b${mn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(t)) {
+  const proibidas = new Map<string, string>();
+  for (const marca of ficha.marcasNaoCitar) proibidas.set(norm(marca), marca);
+  if (ficha.marca?.trim()) proibidas.set(norm(ficha.marca), ficha.marca.trim());
+  for (const [k, marca] of proibidas) {
+    if (!k || marcaAutorizada(marca, autorizadas)) continue;
+    if (citaMarca(t, marca)) {
       out.push({ codigo: 'marca', gravidade: 'bloqueio', mensagem: `Não citar a marca "${marca}".`, trecho: marca });
     }
   }
@@ -113,11 +133,11 @@ function extrairFala(prompt: string): string | null {
   return m ? m[1] : null;
 }
 
-export function verificarTexto(texto: string, tipo: TipoTexto, ficha?: FichaProduto): Achado[] {
+export function verificarTexto(texto: string, tipo: TipoTexto, ficha?: FichaProduto, op?: OpcoesVerificacao): Achado[] {
   const out: Achado[] = [];
   if (!texto.trim()) return out;
   if (tipo === 'prompt') {
-    checarRegras(texto, ficha, out);
+    checarRegras(texto, ficha, out, op);
     const medida = texto.match(RE_MEDIDA);
     if (medida) {
       out.push({ codigo: 'medida_em_numero', gravidade: 'bloqueio', mensagem: 'Medida em número no prompt vira texto na tela do vídeo. Use comparação (ex.: "do tamanho de um prato raso").', trecho: medida[0] });
@@ -145,7 +165,7 @@ export function verificarTexto(texto: string, tipo: TipoTexto, ficha?: FichaProd
     }
     return out;
   }
-  checarRegras(texto, ficha, out);
+  checarRegras(texto, ficha, out, op);
   checarQuantidade(texto, ficha, out);
   if (tipo === 'fala' && texto.trim().split(/\s+/).length > 24) {
     out.push({ codigo: 'fala_longa', gravidade: 'aviso', mensagem: 'Fala com mais de 24 palavras não cabe em 8 segundos.', trecho: texto.slice(0, 40) });

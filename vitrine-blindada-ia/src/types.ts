@@ -177,6 +177,8 @@ export interface Settings {
   apiKey?: string;
   geminiKey?: string;
   geminiModel?: string;
+  /** Marcas com contrato ou autorização por escrito. Cada conta cadastra as suas. */
+  marcasAutorizadas?: import('./engine/marcas').MarcaAutorizada[];
   model: string;
   visionModel?: string;
   effort: 'low' | 'medium' | 'high';

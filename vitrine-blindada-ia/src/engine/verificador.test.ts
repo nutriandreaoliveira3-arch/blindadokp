@@ -136,3 +136,36 @@ describe('fichas modelo da linha Casa', () => {
     for (const x of FICHAS_MODELO) expect(confiancaDaFicha(x.ficha).nivel).toBe('amarelo');
   });
 });
+
+describe('marcas autorizadas', () => {
+  const zen = { marcasAutorizadas: [{ nome: 'Zencial', contrato: 'Programa de Criadores, 19/12/2026' }] };
+  const sab: FichaProduto = { ...fichaVazia(), tituloOficial: 'Sérum', pecas: [{ nome: 'Sérum', qtd: 1 }], marca: 'Zencial' };
+  const cod = (t: string, f?: FichaProduto, op?: typeof zen) => verificarTexto(t, 'fala', f, op).map((a) => a.codigo);
+
+  it('sem cadastro, a marca da ficha fica bloqueada', () => {
+    expect(cod('Olha o sérum da Zencial', sab)).toContain('marca');
+  });
+  it('com cadastro, o nome da marca é liberado', () => {
+    expect(cod('Olha o sérum da Zencial', sab, zen)).not.toContain('marca');
+  });
+  it('a autorização vale só para a marca cadastrada', () => {
+    const outra: FichaProduto = { ...sab, marca: 'Outra', marcasNaoCitar: ['Lehavi'] };
+    expect(cod('Produto Lehavi', outra, zen)).toContain('marca');
+    expect(cod('Produto Outra', outra, zen)).toContain('marca');
+  });
+  it('marca autorizada na lista de não citar também é liberada', () => {
+    const f: FichaProduto = { ...sab, marca: undefined, marcasNaoCitar: ['Zencial'] };
+    expect(cod('Zencial é ótima', f, zen)).not.toContain('marca');
+  });
+  it('bloqueia dizer loja oficial ou representante da marca autorizada', () => {
+    expect(cod('Sou representante da Zencial', undefined, zen)).toContain('vinculo_oficial');
+    expect(cod('Loja oficial Zencial', undefined, zen)).toContain('vinculo_oficial');
+    expect(cod('Eu uso a Zencial todo dia', undefined, zen)).not.toContain('vinculo_oficial');
+  });
+  it('bloqueia promessa de resultado em cosmético', () => {
+    for (const t of ['Clareia as manchas', 'Resultado garantido', 'Veja o antes e depois', 'Rejuvenesce a pele']) {
+      expect(cod(t)).toContain('resultado_cosmetico');
+    }
+    expect(cod('Gel de limpeza, sérum, creme e protetor solar')).not.toContain('resultado_cosmetico');
+  });
+});
