@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import PersonagemCard from '../components/PersonagemCard';
 import { Card, Choice, Field, PageHead } from '../components/ui';
 import { exportBackup, importBackup } from '../db';
+import { limparMarcas } from '../engine/marcas';
 import { isCloud, logout } from '../mode';
 import { download } from '../report';
 import { useStore } from '../store';
@@ -14,6 +16,9 @@ export default function SettingsPage() {
   const [model, setModel] = useState(settings.model);
   const [visionModel, setVisionModel] = useState(settings.visionModel ?? 'claude-sonnet-5-5');
   const [effort, setEffort] = useState(settings.effort);
+  const [novaMarca, setNovaMarca] = useState('');
+  const [novoContrato, setNovoContrato] = useState('');
+  const marcas = settings.marcasAutorizadas ?? [];
 
   return (
     <>
@@ -76,16 +81,57 @@ export default function SettingsPage() {
               </>
             )}
             <div className="row">
-              <button type="button" className="btn primary" onClick={async () => { await saveSettings({ provider, apiKey: key || undefined, geminiKey: gKey || undefined, geminiModel: gModel, model, effort, visionModel }); toast('Configurações salvas.'); }}>
+              <button type="button" className="btn primary" onClick={async () => { await saveSettings({ ...settings, provider, apiKey: key || undefined, geminiKey: gKey || undefined, geminiModel: gModel, model, effort, visionModel }); toast('Configurações salvas.'); }}>
                 Salvar
               </button>
-              <button type="button" className="btn ghost danger" onClick={async () => { setKey(''); setGKey(''); await saveSettings({ provider, geminiModel: gModel, model, effort, visionModel }); toast('Chaves removidas.'); }}>
+              <button type="button" className="btn ghost danger" onClick={async () => { setKey(''); setGKey(''); await saveSettings({ ...settings, apiKey: undefined, geminiKey: undefined, provider, geminiModel: gModel, model, effort, visionModel }); toast('Chaves removidas.'); }}>
                 Remover chaves
               </button>
             </div>
           </div>
         </Card>
         )}
+        <PersonagemCard />
+        <Card title="Marcas autorizadas">
+          <p>
+            Cadastre aqui as marcas com as quais <b>você</b> tem contrato ou autorização por escrito. Só essas podem ser citadas na fala e na legenda.
+            Qualquer outra marca continua bloqueada.
+          </p>
+          <ul className="sm">
+            <li>Mesmo autorizada, não diga "loja oficial" nem "representante": o verificador bloqueia.</li>
+            <li>Promessa de resultado (clareia, rejuvenesce, antes e depois) continua bloqueada. Diga só o que está no rótulo ou nas diretrizes da marca.</li>
+          </ul>
+          {marcas.length === 0 && <p className="muted sm">Nenhuma marca cadastrada.</p>}
+          {marcas.map((m) => (
+            <div className="row" key={m.nome}>
+              <span><b>{m.nome}</b>{m.contrato ? ` — ${m.contrato}` : ''}</span>
+              <button type="button" className="btn ghost danger" onClick={async () => { await saveSettings({ ...settings, marcasAutorizadas: marcas.filter((x) => x.nome !== m.nome) }); toast('Marca removida.'); }}>
+                Remover
+              </button>
+            </div>
+          ))}
+          <div className="form">
+            <Field label="Marca">
+              <input value={novaMarca} onChange={(e) => setNovaMarca(e.target.value)} placeholder="Ex.: Zencial" />
+            </Field>
+            <Field label="Contrato ou autorização" hint="Opcional. Ex.: Programa de Criadores, assinado em 19/12/2026.">
+              <input value={novoContrato} onChange={(e) => setNovoContrato(e.target.value)} />
+            </Field>
+            <button
+              type="button"
+              className="btn primary"
+              disabled={!novaMarca.trim()}
+              onClick={async () => {
+                await saveSettings({ ...settings, marcasAutorizadas: limparMarcas([...marcas, { nome: novaMarca, contrato: novoContrato }]) });
+                setNovaMarca('');
+                setNovoContrato('');
+                toast('Marca cadastrada.');
+              }}
+            >
+              Cadastrar marca
+            </button>
+          </div>
+        </Card>
         <Card title="Backup dos dados">
           <p>
             {isCloud()
