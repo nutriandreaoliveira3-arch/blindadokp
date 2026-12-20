@@ -148,3 +148,10 @@ Tamanho por comparação: a caçarola maior ~ um prato raso grande com as alças
 - A Vitrine agora tem "Marcas autorizadas" em Configurações (por conta: cada assinante cadastra as suas). Marca da ficha sem cadastro fica bloqueada na fala/legenda; com cadastro, o nome é liberado.
 - Mesmo com marca autorizada: bloqueia "loja oficial", "representante" e afins; bloqueia promessa de resultado em cosmético (clareia, rejuvenesce, antes e depois, resultado garantido).
 - Falta pedir à Zencial: diretrizes de conteúdo, lista de produtos com fotos oficiais, confirmação de que criadora virtual com IA é aceita, amostras para filmar. Embalagem de marca com contrato: usar foto oficial ou filmagem real (a IA embaralha o texto do rótulo).
+
+## 20/12/2026 - Personagem virtual (Lua da Deda)
+- Conta TikTok @dedaseleciona. Personagem: **Lua da Deda**. Só apresenta, nunca dá depoimento ("eu uso/testei/mudou minha pele" é bloqueado).
+- Identidade da marca: **Deda Seleciona**, paleta Rosé Elegante (rosé #C9777F, dourado fosco #B8935A, off-white #FAF3EE, vinho #3A2A2C). Logo só por overlay/edição, nunca gerado na roupa pela IA (exceção: ícone branco aplicado na imagem-base).
+- Uniforme: polo rosé + calça preta. Cenário fixo: loja com nicho iluminado. Mãos: francesinha, sem joia (joia só quando é o produto).
+- App: `src/engine/personagem.ts` (bloco fixo, `montarPromptVideo`, `verificarFala`), `src/components/PersonagemCard.tsx` (Configurações → Personagem), Ficha → "Prompt de vídeo com a personagem" (botão Copiar). `Settings.personagem?` é opcional, sem migração; sem cadastro usa a Lua da Deda.
+- Pendente: imagem de referência das mãos (`lua-maos`), vídeos de produto com foto real, ícone no vídeo de movimento (testado ok 1 vez), guardar `lua-loja-deda.png` na pasta local da usuária.

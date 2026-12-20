@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Card, CopyButton, Field, PageHead, ProductPicker } from '../components/ui';
 import { FICHAS_MODELO, confiancaDaFicha, fichaVazia, resumoDaFicha, type Evidencia, type FichaProduto, type PecaFicha, type RefFicha } from '../engine/ficha';
 import { marcaAutorizada } from '../engine/marcas';
+import { montarPromptVideo, personagemOuPadrao, verificarFala, type Enquadramento } from '../engine/personagem';
 import { verificarTexto, type TipoTexto } from '../engine/verificador';
 import { useStore } from '../store';
 
@@ -29,7 +30,14 @@ export default function Ficha() {
   const [modelo, setModelo] = useState('');
   const [texto, setTexto] = useState('');
   const [tipo, setTipo] = useState<TipoTexto>('fala');
+  const [fala, setFala] = useState('');
+  const [enquad, setEnquad] = useState<Enquadramento>('cintura');
+  const [acao, setAcao] = useState('');
   const product = products.find((p) => p.id === pid);
+  const pers = personagemOuPadrao(settings.personagem);
+  const achadosFala = useMemo(() => verificarFala(fala, f, { marcasAutorizadas: settings.marcasAutorizadas }), [fala, f, settings.marcasAutorizadas]);
+  const nomeProduto = [f.tituloOficial, f.variante].map((x) => x?.trim()).filter(Boolean).join(' - ');
+  const promptVideo = fala.trim() ? montarPromptVideo(pers, { fala, enquadramento: enquad, produto: nomeProduto, acao }) : '';
   const conf = useMemo(() => confiancaDaFicha(f), [f]);
   const achados = useMemo(() => verificarTexto(texto, tipo, f, { marcasAutorizadas: settings.marcasAutorizadas }), [texto, tipo, f, settings.marcasAutorizadas]);
   const set = (p: Partial<FichaProduto>) => setF({ ...f, ...p });
@@ -180,6 +188,40 @@ export default function Ficha() {
                     {a.trecho ? ` (“${a.trecho}”)` : ''}
                   </p>
                 ))}
+              </Card>
+              <Card title={`Prompt de vídeo com a ${pers.nome}`}>
+                <p className="muted sm">
+                  Junta o bloco fixo da personagem, o produto da ficha, a fala e as regras. Use a foto real do produto como primeiro quadro. Rótulo obrigatório ao postar: “{pers.rotulo}”.
+                </p>
+                <Field label="Fala">
+                  <select value="" onChange={(e) => e.target.value && setFala(e.target.value)}>
+                    <option value="">Escolher fala pronta…</option>
+                    {[...pers.aberturas, ...pers.fechamentos].map((s) => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </select>
+                </Field>
+                <textarea rows={3} value={fala} placeholder="Escreva ou escolha a fala. Curta, até 8 segundos." onChange={(e) => setFala(e.target.value)} />
+                <Field label="Enquadramento">
+                  <select value={enquad} onChange={(e) => setEnquad(e.target.value as Enquadramento)}>
+                    <option value="cintura">Cintura para cima (rosto grande)</option>
+                    <option value="aberto">Plano aberto</option>
+                  </select>
+                </Field>
+                <Field label="O que ela faz com o produto (opcional)">
+                  <input value={acao} placeholder="Ex.: apoia a mão ao lado do produto no balcão" onChange={(e) => setAcao(e.target.value)} />
+                </Field>
+                {fala.trim() && !achadosFala.length && <p className="ok">Fala sem problemas</p>}
+                {achadosFala.map((a, i) => (
+                  <p key={`${a.codigo}-${i}`} className={a.gravidade === 'bloqueio' ? 'blocked sm' : 'tag warn sm'}>
+                    {a.gravidade === 'bloqueio' ? '⛔' : '⚠️'} {a.mensagem}
+                    {a.trecho ? ` (“${a.trecho}”)` : ''}
+                  </p>
+                ))}
+                {promptVideo && <textarea rows={8} readOnly value={promptVideo} />}
+                <div className="row">
+                  <CopyButton text={promptVideo} label="Copiar prompt de vídeo" />
+                </div>
               </Card>
             </>
           )}

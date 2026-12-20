@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PersonagemCard from '../components/PersonagemCard';
 import { Card, Choice, Field, PageHead } from '../components/ui';
 import { exportBackup, importBackup } from '../db';
 import { limparMarcas } from '../engine/marcas';
@@ -90,6 +91,7 @@ export default function SettingsPage() {
           </div>
         </Card>
         )}
+        <PersonagemCard />
         <Card title="Marcas autorizadas">
           <p>
             Cadastre aqui as marcas com as quais <b>você</b> tem contrato ou autorização por escrito. Só essas podem ser citadas na fala e na legenda.

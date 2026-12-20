@@ -179,6 +179,8 @@ export interface Settings {
   geminiModel?: string;
   /** Marcas com contrato ou autorização por escrito. Cada conta cadastra as suas. */
   marcasAutorizadas?: import('./engine/marcas').MarcaAutorizada[];
+  /** Personagem virtual da conta (apresentadora). Sem ela, usa a Lua da Deda. */
+  personagem?: import('./engine/personagem').Personagem;
   model: string;
   visionModel?: string;
   effort: 'low' | 'medium' | 'high';
